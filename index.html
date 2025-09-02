@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Flutter web app para UnahClass">
+
+  <title>UnahClass</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Base href necesario para GitHub Pages -->
+  <base href="/unah1/">
+
+  <!-- iOS meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="UnahClass">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+</head>
+<body>
+  <!-- Flutter Web app -->
+  <script src="main.dart.js" type="application/javascript"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- Inicialización de Firebase Web -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDBejcjn8xef-Z5sfX7jx7BGOOFB7BYgg0",
+      authDomain: "appunah-58c1a.firebaseapp.com",
+      projectId: "appunah-58c1a",
+      storageBucket: "appunah-58c1a.firebasestorage.app",
+      messagingSenderId: "853608235837",
+      appId: "1:853608235837:web:6b4231b8ac8ca357187b54"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <!-- Restricción: solo móviles en vertical -->
+  <script>
+    function checkDevice() {
+      if (window.innerWidth > 768 || window.innerHeight < window.innerWidth) {
+        document.body.innerHTML = `
+          <div style="
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            height:100vh;
+            font-family:sans-serif;
+            text-align:center;
+            padding:20px;
+          ">
+            <h2>⚠️ Esta aplicación solo está disponible en dispositivos móviles en orientación vertical.</h2>
+          </div>
+        `;
+      }
+    }
+
+    // Ejecutar al cargar
+    checkDevice();
+
+    // Re-evaluar si el usuario rota la pantalla o cambia tamaño
+    window.addEventListener("resize", checkDevice);
+  </script>
+</body>
+</html>
